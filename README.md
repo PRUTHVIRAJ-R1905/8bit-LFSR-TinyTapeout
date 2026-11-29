@@ -1,42 +1,99 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+![GDS](../../workflows/gds/badge.svg) ![Docs](../../workflows/docs/badge.svg) ![Test](../../workflows/test/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# 8-bit LFSR Pseudo-Random Number Generator
 
-- [Read the documentation for project](docs/info.md)
+## Project Overview
 
-## What is Tiny Tapeout?
+This project implements an 8-bit Linear Feedback Shift Register (LFSR) to generate a sequence of pseudo-random 8-bit values using Verilog HDL.
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+An LFSR is a sequential digital circuit that uses shift registers and XOR feedback logic to produce a deterministic sequence of bit patterns. With a suitable feedback configuration and a non-zero initial seed, an 8-bit maximal-length LFSR can generate 255 unique non-zero states before repeating.
 
-To learn more and get started, visit https://tinytapeout.com.
+The design is developed for the Tiny Tapeout platform, targeting the SKY130 standard-cell technology.
 
-## Set up your Verilog project
+## Objectives
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+- Design an 8-bit LFSR using Verilog HDL.
+- Generate pseudo-random bit sequences using XOR feedback.
+- Support reset, enable, hold, and seed-loading operations.
+- Verify the functionality using Cocotb-based simulation.
+- Implement the design through the Tiny Tapeout RTL-to-GDS flow.
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+## Working Principle
 
-## Enable GitHub actions to build the results page
+The LFSR consists of an 8-bit shift register and XOR feedback logic.
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+1. An initial non-zero 8-bit seed is loaded into the register.
+2. The register shifts its contents on each active clock edge when enabled.
+3. Selected register bits are XORed to generate the feedback bit.
+4. The feedback bit is inserted into the register.
+5. This process repeats to generate a deterministic pseudo-random sequence.
 
-## Resources
+The generated sequence depends on the initial seed and feedback-tap configuration.
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+## Features
 
-## What next?
+- 8-bit LFSR architecture.
+- Pseudo-random sequence generation.
+- Reset functionality.
+- Programmable seed loading.
+- Enable and hold control.
+- Zero-seed protection.
+- Automatic reseeding support.
+- Output enable control for Tiny Tapeout.
 
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+## Design Specifications
+
+| Parameter | Description |
+|---|---|
+| Design | 8-bit LFSR |
+| HDL | Verilog |
+| Architecture | Linear Feedback Shift Register |
+| Register width | 8 bits |
+| Feedback logic | XOR |
+| Maximum sequence length | 255 states |
+| Verification | Cocotb |
+| Target technology | SKY130 |
+| Platform | Tiny Tapeout |
+
+## Verification
+
+The design is verified using Cocotb-based functional simulation.
+
+The testbench checks:
+
+- Reset and default seed operation.
+- All 255 LFSR states.
+- Run-disabled and hold operation.
+- Enable-disabled operation.
+- Updated seed and manual reseeding.
+- Zero-seed protection.
+- Automatic reseeding after 16 generations.
+- Tiny Tapeout output-enable functionality.
+
+All the above checks passed in the local Cocotb simulation.
+
+## Tools and Technologies
+
+- Verilog HDL
+- Cocotb
+- Python
+- Icarus Verilog
+- Git and GitHub
+- Tiny Tapeout
+- SKY130 technology
+
+## Applications
+
+- Pseudo-random pattern generation.
+- Digital circuit testing.
+- Built-in self-test (BIST) applications.
+- Hardware sequence generation.
+- Digital communication and scrambling concepts.
+
+## Project Documentation
+
+For more information about the design and implementation, refer to [Project Documentation](docs/info.md).
+
+## Acknowledgement
+
+We acknowledge the Tiny Tapeout initiative for providing an accessible platform to learn and implement digital hardware designs and gain practical experience with the ASIC design flow.
