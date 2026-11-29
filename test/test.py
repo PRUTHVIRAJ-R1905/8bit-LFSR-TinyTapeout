@@ -45,17 +45,23 @@ async def test_lfsr(dut):
 
     dut._log.info("Starting 8-bit LFSR verification")
 
-    # Start clock
+    # Initialize clock and inputs
     dut.clk.value = 0
-    cocotb.start_soon(Clock(dut.clk, 10, unit="us").start())
+    dut.rst_n.value = 1
 
-    # Initialize inputs
     dut.ena.value = 1
     dut.ui_in.value = 0
     dut.uio_in.value = 0
-    dut.rst_n.value = 0
 
-    await Timer(1, unit="ns")
+    # Start clock
+    cocotb.start_soon(Clock(dut.clk, 10, unit="us").start())
+
+    # Allow initial signals to settle
+    await Timer(10, unit="ns")
+
+    # Apply explicit active-low reset pulse
+    dut.rst_n.value = 0
+    await Timer(10, unit="ns")
 
     # TEST 1: RESET
     assert int(dut.uo_out.value) == DEFAULT_SEED, \
