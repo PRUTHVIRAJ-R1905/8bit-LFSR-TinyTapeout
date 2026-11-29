@@ -27,9 +27,14 @@ def next_lfsr(state):
 
 
 async def tick(dut):
-    """Wait for a rising clock edge and allow signals to settle."""
+    """Wait for a rising clock edge and allow signals to settle.
+
+    1 us (10% of the 10 us clock period) leaves room for the gate delays
+    in the gate-level simulation, and is still well before the next
+    falling edge where set_inputs() changes the inputs.
+    """
     await RisingEdge(dut.clk)
-    await Timer(1, unit="ns")
+    await Timer(1, unit="us")
 
 
 async def set_inputs(dut, ui=0, control=0, ena=1):
@@ -60,8 +65,9 @@ async def test_lfsr(dut):
     await Timer(10, unit="ns")
 
     # Apply explicit active-low reset pulse
+    # (held for 1 us so the reset can pass through buffers at gate level)
     dut.rst_n.value = 0
-    await Timer(10, unit="ns")
+    await Timer(1, unit="us")
 
     # TEST 1: RESET
     assert int(dut.uo_out.value) == DEFAULT_SEED, \
