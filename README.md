@@ -96,7 +96,7 @@ For more information about the design and implementation, refer to [Project Docu
 
 ## Acknowledgement
 
-This project was executed by Pruthvi, Rohit N, Pavan, and Rohit from R.V. College of Engineering (RVCE), under the esteemed guidance of Dr. Shylashree N and Dr. Eleena M, Department of Electronics and Communication Engineering (ECE), RVCE.
+This project was executed by Pruthviraj R, Rohit N Katti, Pavan Gowda HU, and Rohit from R.V. College of Engineering (RVCE), under the esteemed guidance of Dr. Shylashree N and Dr. Eleena M, Department of Electronics and Communication Engineering (ECE), RVCE.
 We sincerely acknowledge the Centre of Excellence in Integrated Circuits and Systems (CoE-ICAS) and the Department of ECE, RVCE, for providing the necessary infrastructure and resources to complete this work.
 Our special gratitude goes to Dr. H V Ravish Aradhya (Head of the Department, ECE), Dr. K R Usha Rani (Associate Dean – PG), Dr. K S Geetha (Vice Principal), and Dr. K N Subramanya (Principal) for their continuous support and encouragement. 
 We acknowledge the Tiny Tapeout initiative for providing an accessible platform to learn and implement digital hardware designs and gain practical experience with the ASIC design flow.
